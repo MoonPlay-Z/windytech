@@ -85,7 +85,7 @@ Si algún día hay que repetirlo, en Search Console elige **Prefijo de URL**
    actual (hoy 32).
 4. Si más adelante cambias slugs o añades secciones, vuelve a enviarlo.
 
-El sitemap incluye imágenes de productos, publicaciones y proyectos. Google las descubre
+El sitemap incluye imágenes de publicaciones y proyectos. Google las descubre
 al rastrear el sitemap y las usa en Google Imágenes.
 
 ### 2.3 Pedir indexación de una página nueva
@@ -259,9 +259,9 @@ fuerza la actualización.
 Qué debe verse:
 
 - Título y descripción correctos.
-- Imagen 1200×630 (productos y blog usan su portada).
+- Imagen 1200×630 (blog y proyectos usan su portada).
 - Dominio `windytech.studio`.
-- Sin textos de eBay ni datos internos.
+- Sin textos de proveedores ni datos internos.
 
 ---
 
@@ -326,20 +326,20 @@ Ventaja: no hay que programar nada y permite editar cada publicación antes de q
 
 | Herramienta | Uso |
 |---|---|
-| <https://search.google.com/test/rich-results> | Producto, breadcrumbs, artículos, FAQ |
+| <https://search.google.com/test/rich-results> | Servicios, breadcrumbs, artículos, FAQ |
 | <https://validator.schema.org/> | Validación completa del JSON-LD |
 | <https://pagespeed.web.dev/> | Rendimiento y Core Web Vitals |
 
 Qué revisar:
 
-- **Producto**: precio, moneda, disponibilidad, SKU y marca. Debe salir sin errores.
-- **Breadcrumb**: ruta Inicio → Catálogo → Producto.
+- **Service**: nombre, descripción, `provider` y `areaServed`.
+- **Breadcrumb**: ruta Inicio → Servicios → Servicio.
 - **Article/BlogPosting**: titular, autor, fecha y portada.
 - **Organization**: nombre, logo, teléfono, correo y `sameAs`.
 - **FAQ**: válido, aunque Google ya no muestra FAQ enriquecido en todos los sitios.
 
-Si un producto no muestra resultado enriquecido, revisa precio, disponibilidad y que la
-página no sea un borrador (`is_active = false`).
+Si un servicio no muestra resultado enriquecido, revisa el JSON-LD de `ServicePage.astro`
+y que la página esté publicada.
 
 ---
 
@@ -348,8 +348,8 @@ página no sea un borrador (`is_active = false`).
 ### 9.1 Sitemap
 
 - Se genera en cada build con `scripts/generate-sitemap.ts`.
-- Incluye páginas fijas, servicios, ciudades, productos, blog y proyectos.
-- Incluye imágenes (`image:image`) de productos, publicaciones y proyectos.
+- Incluye páginas fijas, servicios, ciudades, blog y proyectos.
+- Incluye imágenes (`image:image`) de publicaciones y proyectos.
 - Valida el XML en <https://www.xml-sitemaps.com/validate-xml-sitemap.html>.
 
 No falsees `lastmod`: se calcula con la fecha real de la base o del último commit.
@@ -359,11 +359,11 @@ No falsees `lastmod`: se calcula con la fecha real de la base o del último comm
 Está en `public/robots.txt` y permite buscadores y asistentes de IA. Para probarlo:
 
 1. Search Console → **Configuración → robots.txt**.
-2. Comprueba que no bloquea `/catalogo/`, `/blog/`, `/servicios/` ni las imágenes.
+2. Comprueba que no bloquea `/blog/`, `/servicios/`, `/proyectos/` ni las imágenes.
 
 ### 9.3 404 reales
 
-Las rutas inexistentes de catálogo, blog, servicios, seguimiento y ciudades ya devuelven
+Las rutas inexistentes de blog, servicios, proyectos y ciudades ya devuelven
 **404** (no redirección). Si Search Console marca “Soft 404”, revisa que la página no esté
 vacía y que el estado sea 404.
 
@@ -461,7 +461,7 @@ Los botones de compartir del sitio ya añaden UTM automáticamente.
 - Revisar mensajes y errores en Search Console.
 - Publicar al menos un artículo o actualizar uno existente.
 - Compartirlo en las redes con UTM.
-- Revisar las cotizaciones y órdenes nuevas.
+- Revisar las consultas nuevas en `/admin/leads/`.
 - Responder reseñas de Google.
 
 ### Cada mes
@@ -491,7 +491,7 @@ Los botones de compartir del sitio ya añaden UTM automáticamente.
 | “Soft 404” | Página vacía o redirección | Verificar estado 404 real y contenido |
 | La vista previa social está vieja | Caché de la red | Pasar el debugger y volver a rastrear |
 | El sitemap no muestra cambios | No se ha desplegado o hay caché | Revisar `/sitemap.xml`, reenviar y esperar |
-| Un producto no tiene resultado enriquecido | Falta precio, disponibilidad o SKU | Validar en Rich Results Test |
+| Un servicio no tiene resultado enriquecido | Falta nombre, descripción o provider | Validar en Rich Results Test |
 | El feed RSS no se actualiza | Caché de 5 minutos o artículo no publicado | Esperar, validar el XML y refrescar el agregador |
 | IndexNow responde 403 | Clave o host incorrectos | Revisar el archivo de clave y el host |
 | `sameAs` vacío | Perfiles sin URL | Rellenar `PROFILES` en `src/data/empresa.ts` |

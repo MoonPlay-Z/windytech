@@ -3,7 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ShareBar from '../ShareBar.astro';
 import LinkedInEmbed from '../LinkedInEmbed.astro';
 import { site } from '../../data/site';
-import { blogPath, type PostSummary } from '../../lib/catalog';
+import {
+  blogPath,
+  projectsPath,
+  type PostSummary,
+  type ProjectSummary,
+} from '../../lib/catalog';
 import { imageUrl } from '../../lib/cloudinary';
 import { renderMarkdown } from '../../lib/markdown';
 import '../../styles/catalog.css';
@@ -11,9 +16,11 @@ import '../../styles/detail.css';
 
 interface Props {
   post: PostSummary;
+  relatedPosts?: PostSummary[];
+  relatedProjects?: ProjectSummary[];
 }
 
-const { post } = Astro.props;
+const { post, relatedPosts = [], relatedProjects = [] } = Astro.props;
 const listHref = blogPath();
 const href = `${listHref}${post.slug}/`;
 const cover = post.coverPublicId
@@ -117,4 +124,31 @@ const articleMeta = [
       />
     </div>
   </article>
+
+  {(relatedPosts.length > 0 || relatedProjects.length > 0) && (
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sigue leyendo en Windytech</h2>
+          <p>Más artículos y proyectos reales relacionados con este tema.</p>
+        </div>
+        <div class="service-grid">
+          {relatedPosts.map((item) => (
+            <article class="card">
+              <h3><a href={`${blogPath()}${item.slug}/`}>{item.title}</a></h3>
+              <p>{item.excerpt}</p>
+              <a class="text-link" href={`${blogPath()}${item.slug}/`}>Leer artículo</a>
+            </article>
+          ))}
+          {relatedProjects.map((item) => (
+            <article class="card">
+              <h3><a href={`${projectsPath()}${item.slug}/`}>{item.title}</a></h3>
+              <p>{item.summary}</p>
+              <a class="text-link" href={`${projectsPath()}${item.slug}/`}>Ver proyecto</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>

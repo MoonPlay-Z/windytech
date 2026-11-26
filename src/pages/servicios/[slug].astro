@@ -1,6 +1,7 @@
 ---
 import ServicePage from '../../components/ServicePage.astro';
 import { services } from '../../data/services';
+import { getPosts, getProjects } from '../../lib/db/queries';
 import { notFoundResponse } from '../../lib/not-found';
 
 // El sitio se renderiza bajo demanda (output: 'server'), así que la página
@@ -10,9 +11,13 @@ export const prerender = false;
 const slug = Astro.params.slug ?? '';
 const service = services.find((item) => item.content.slug === slug);
 if (!service) return notFoundResponse(Astro);
+
+const [posts, projects] = await Promise.all([getPosts(), getProjects()]);
 ---
 
 <ServicePage
   service={service}
   path={service.path}
+  relatedPosts={posts.slice(0, 2)}
+  relatedProjects={projects.slice(0, 2)}
 />

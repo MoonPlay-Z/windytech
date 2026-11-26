@@ -2,7 +2,7 @@
  * Leads: consultas que llegan por el formulario de contacto.
  *
  * Un lead es la primera señal de interés. Puede convertirse en una cotización
- * o en un seguimiento, y guarda de qué campaña o red vino (atribución UTM).
+ * y guarda de qué campaña o red vino (atribución UTM).
  */
 
 export type LeadStatus = 'new' | 'contacted' | 'quoted' | 'won' | 'lost';

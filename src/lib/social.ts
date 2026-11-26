@@ -1,7 +1,7 @@
 /**
  * Sistema de difusión social y SEO.
  *
- * Centraliza los enlaces para compartir productos, servicios, paquetes y
+ * Centraliza los enlaces para compartir servicios, paquetes y
  * publicaciones en redes sociales, siempre con parámetros UTM para saber de
  * qué canal llega cada posible cliente.
  */
@@ -69,9 +69,13 @@ export function trackedUrl(
   }
 }
 
-/** Enlace de WhatsApp con el mensaje ya escrito. */
+/**
+ * Enlace de WhatsApp con el mensaje ya escrito. Se usa el destino final
+ * (`api.whatsapp.com`) en lugar de `wa.me`, que responde 302 y hace que
+ * Ahrefs marque las páginas que lo enlazan como "enlaces a redirección".
+ */
 export function whatsappShareUrl(message: string): string {
-  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+  return `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}&type=custom_url&app_absent=0`;
 }
 
 export type ShareInput = {
@@ -128,7 +132,7 @@ export function shareLinks(input: ShareInput): ShareLink[] {
       id: 'x',
       label: copy.x,
       icon: 'x',
-      href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text ?? title)}&url=${encodeURIComponent(x.tracked)}`,
+      href: `https://x.com/intent/tweet?text=${encodeURIComponent(text ?? title)}&url=${encodeURIComponent(x.tracked)}`,
     },
     {
       id: 'telegram',

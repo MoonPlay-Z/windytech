@@ -15,12 +15,14 @@ scoped de Astro) repartido en 11 archivos (~9.500 líneas):
 | Archivo | Rol |
 | --- | --- |
 | `src/styles/global.css` | Reset, tokens y marketing (layout, header, hero, planes, footer…) |
-| `src/styles/catalog.css` | Catálogo, filtros y tarjetas de producto/proyecto/blog |
-| `src/styles/detail.css` | Detalle de producto, artículos y cotizaciones |
-| `src/styles/cart.css` | Carrito y checkout |
-| `src/styles/account.css` | Área de cliente y seguimiento público |
+| `src/styles/catalog.css` | Listados de blog y proyectos (antes también catálogo de productos) |
+| `src/styles/detail.css` | Artículos y proyectos (antes también fichas y cotizaciones) |
 | `src/styles/admin.css` | Panel de administración |
-| `src/styles/live.css` | Barra de progreso, destello de datos en vivo y avisos |
+| `src/styles/live.css` | Barra de progreso y destello de datos en vivo |
+
+Los archivos `cart.css` y `account.css` se eliminaron con el carrito y el área de
+cliente. Quedan reglas huérfanas heredadas de esa etapa; `npm run css:audit` las
+señala para su limpieza progresiva.
 | `src/styles/responsive/*.css` | Ajustes por dispositivo, dentro de `@layer responsive` |
 
 El sistema de actualización en tiempo real está descrito en

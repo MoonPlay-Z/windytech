@@ -4,8 +4,8 @@
  *
  * El sitio se renderiza bajo demanda (output: 'server'), así que no hay HTML
  * prerenderizado que recorrer: las URLs se sacan de las rutas estáticas,
- * de los servicios definidos en src/data/services.ts y de las tablas del
- * catálogo (productos, publicaciones y proyectos).
+ * de los servicios definidos en src/data/services.ts y de las tablas de
+ * contenido (publicaciones y proyectos).
  *
  * El archivo se escribe en dist/client/sitemap.xml, que es la carpeta que el
  * adaptador Node sirve como archivos estáticos.
@@ -25,8 +25,8 @@ const siteUrl = (process.env.PUBLIC_SITE_URL || 'https://windytech.studio').repl
 
 /*
  * En local el build no hereda el .env (solo lo lee `node --env-file`).
- * Sin DATABASE_URL el sitemap se quedaría sin productos, publicaciones y
- * proyectos, así que se cargan aquí las variables que falten.
+ * Sin DATABASE_URL el sitemap se quedaría sin publicaciones y proyectos,
+ * así que se cargan aquí las variables que falten.
  */
 if (!process.env.DATABASE_URL) {
   const envPath = join(root, '.env');
@@ -56,13 +56,11 @@ type Entry = {
 const staticRoutes: Entry[] = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/servicios/', changefreq: 'weekly', priority: '0.9' },
-  { path: '/catalogo/', changefreq: 'daily', priority: '0.9' },
   { path: '/proyectos/', changefreq: 'weekly', priority: '0.8' },
   { path: '/blog/', changefreq: 'weekly', priority: '0.8' },
   { path: '/nosotros/', changefreq: 'monthly', priority: '0.6' },
   { path: '/legal/privacidad/', changefreq: 'yearly', priority: '0.3' },
   { path: '/legal/terminos/', changefreq: 'yearly', priority: '0.3' },
-  { path: '/carrito/', changefreq: 'yearly', priority: '0.3' },
 ];
 
 /** Servicios (páginas de detalle) definidos en el código. */
@@ -100,7 +98,7 @@ function sitemapImage(publicId: string): string {
   return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_1200,c_fill,g_auto/${publicId}`;
 }
 
-/** Productos, publicaciones y proyectos que existen ahora mismo en la base. */
+/** Publicaciones y proyectos que existen ahora mismo en la base. */
 async function dynamicRoutes(): Promise<DbEntry[]> {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) {
@@ -112,39 +110,6 @@ async function dynamicRoutes(): Promise<DbEntry[]> {
   const entries: DbEntry[] = [];
 
   try {
-    const products = await pool.query<{
-      locale: string;
-      slug: string;
-      updated_at: Date;
-      images: string[];
-    }>(
-      `SELECT t.locale, t.slug, p.updated_at,
-              COALESCE(
-                array_agg(i.cloudinary_public_id ORDER BY i.is_primary DESC, i.position)
-                  FILTER (WHERE i.cloudinary_public_id IS NOT NULL),
-                '{}'
-              ) AS images
-         FROM product_translations t
-         JOIN products p ON p.id = t.product_id
-         LEFT JOIN product_images i ON i.product_id = p.id
-        WHERE p.is_active = true
-        GROUP BY t.locale, t.slug, p.updated_at`,
-    );
-    const byProduct = new Map<string, { path?: string; lastmod?: string; images?: string[] }>();
-    for (const row of products.rows) {
-      const key = row.slug;
-      const item = byProduct.get(key) ?? {};
-      if (row.locale === 'es') {
-        item.path = `/catalogo/${row.slug}/`;
-        item.images = (row.images ?? []).slice(0, 4).map(sitemapImage);
-      }
-      item.lastmod = row.updated_at?.toISOString().slice(0, 10);
-      byProduct.set(key, item);
-    }
-    for (const item of byProduct.values()) {
-      if (item.path) entries.push({ path: item.path, lastmod: item.lastmod, images: item.images });
-    }
-
     const posts = await pool.query<{
       locale: string;
       slug: string;

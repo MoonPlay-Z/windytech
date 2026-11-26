@@ -20,10 +20,6 @@ export const prerender = false;
 
 function normalizeEntity(type: SocialShareEntityType, raw: string): string | null {
   if (type === 'global') return '';
-  if (type === 'product') {
-    const id = Number(raw);
-    return Number.isInteger(id) && id > 0 ? String(id) : null;
-  }
   const service = services.find((item) => item.content.slug === raw || item.id === raw);
   return service?.content.slug ?? null;
 }

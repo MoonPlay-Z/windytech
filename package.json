@@ -21,8 +21,8 @@
     "db:migrate": "npx drizzle-kit push",
     "db:studio": "npx drizzle-kit studio",
     "seed:casos": "tsx scripts/seed-case-studies.ts",
-    "test": "tsx --test src/lib/*.test.ts",
-    "test:pricing": "tsx --test src/lib/pricing.test.ts"
+    "seed:planes": "tsx scripts/seed-service-plans.ts",
+    "test": "tsx --test src/lib/*.test.ts"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.13",

@@ -1,7 +1,7 @@
 /**
  * Sistema de actualización en vivo.
  *
- * - Descubre fuentes marcadas con `data-live-values` / `data-live-orders`.
+ * - Descubre fuentes marcadas con `data-live-values`.
  * - Consulta sus endpoints en segundo plano (pausado cuando la pestaña está
  *   oculta) y aplica los cambios dentro de `startViewTransition()` para que la
  *   actualización se vea fluida en lugar de "saltar".
@@ -11,7 +11,7 @@
  * Las clases CSS de animación viven en `src/styles/live.css`.
  */
 
-import { liveValueChanged, newOrderIds, orderTone } from '../lib/live';
+import { liveValueChanged } from '../lib/live';
 
 type TransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { finished: Promise<void> };
@@ -121,77 +121,6 @@ function createValueTask(host: HTMLElement): LiveTask {
   };
 }
 
-interface LiveOrder {
-  id: number;
-  status: string;
-}
-
-function createOrdersTask(host: HTMLElement): LiveTask {
-  return {
-    host,
-    interval: intervalFrom(host),
-    inFlight: false,
-    run: async (signal) => {
-      const url = host.dataset.liveUrl ?? '/api/admin/purchase-orders';
-      const payload = await getJson(url, signal);
-      if (!payload || typeof payload !== 'object') return;
-      const list = (payload as { orders?: unknown }).orders;
-      if (!Array.isArray(list)) return;
-      const orders = list
-        .filter((item): item is LiveOrder =>
-          Boolean(item) && typeof item === 'object' &&
-          typeof (item as LiveOrder).id === 'number' &&
-          typeof (item as LiveOrder).status === 'string',
-        );
-
-      const pending: Array<() => void> = [];
-      const knownIds: number[] = [];
-
-      host.querySelectorAll<HTMLTableRowElement>('[data-order-row][data-order-id]').forEach((row) => {
-        const id = Number(row.dataset.orderId);
-        if (!Number.isFinite(id)) return;
-        knownIds.push(id);
-        const order = orders.find((item) => item.id === id);
-        if (!order || row.dataset.status === order.status) return;
-        const badge = row.querySelector<HTMLElement>('[data-live-order-status]');
-        if (!badge) return;
-        const tone = orderTone(order.status);
-        pending.push(() => {
-          row.dataset.status = order.status;
-          badge.className = `orders-status orders-status--${tone}`;
-          badge.textContent = badge.dataset.statusLabel ?? badge.textContent ?? '';
-          flash(badge);
-        });
-      });
-
-      const count = host.querySelector<HTMLElement>('[data-live-count]');
-      if (count) {
-        const next = String(orders.length);
-        if (liveValueChanged(count.textContent, next)) {
-          pending.push(() => {
-            count.textContent = next;
-            flash(count);
-          });
-        }
-      }
-
-      if (pending.length) applyChange(() => pending.forEach((change) => change()));
-
-      const fresh = newOrderIds(knownIds, orders.map((order) => order.id));
-      if (fresh.length) {
-        const toast = host.querySelector<HTMLElement>('[data-live-toast]');
-        if (toast && toast.hidden) {
-          const label = toast.querySelector<HTMLElement>('[data-live-toast-label]');
-          if (label) {
-            label.textContent = `${fresh.length} ${fresh.length === 1 ? 'orden nueva' : 'órdenes nuevas'}`;
-          }
-          toast.hidden = false;
-        }
-      }
-    },
-  };
-}
-
 /** Ejecuta una tarea ahora y la programa de forma periódica. */
 function schedule(task: LiveTask, signal: AbortSignal): void {
   const tick = () => {
@@ -227,13 +156,9 @@ function initLiveUpdates(): void {
   const { signal } = controller;
 
   const values = document.querySelectorAll<HTMLElement>('[data-live-values]');
-  const orders = document.querySelectorAll<HTMLElement>('[data-live-orders]');
-  if (!values.length && !orders.length) return;
+  if (!values.length) return;
 
-  tasks = [
-    ...[...values].map(createValueTask),
-    ...[...orders].map(createOrdersTask),
-  ];
+  tasks = [...values].map(createValueTask);
   tasks.forEach((task) => schedule(task, signal));
 
   document.addEventListener('visibilitychange', () => {
@@ -250,14 +175,6 @@ function boot(): void {
   document.addEventListener('astro:page-load', initLiveUpdates);
   document.addEventListener('astro:before-swap', stopLiveUpdates);
 
-  // Cierre delegado del aviso: sigue funcionando aunque el nodo se haya
-  // renderizado en una página distinta dentro del mismo ClientRouter.
-  document.addEventListener('click', (event) => {
-    const target = event.target;
-    if (!(target instanceof Element) || !target.closest('[data-live-toast-close]')) return;
-    const toast = target.closest('[data-live-toast]');
-    if (toast instanceof HTMLElement) toast.hidden = true;
-  });
 }
 
 boot();

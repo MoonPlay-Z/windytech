@@ -70,7 +70,7 @@ export const GET: APIRoute = async () => {
   <channel>
     <title>Blog de ${escapeXml(site.name)}</title>
     <link>${escapeXml(listHref)}</link>
-    <description>${escapeXml(`${site.slogan}. Artículos sobre software, automatización, web y equipos.`)}</description>
+    <description>${escapeXml(`${site.slogan}. Artículos sobre SEO, GEO, automatizaciones, web y software.`)}</description>
     <language>es-VE</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <generator>Astro</generator>

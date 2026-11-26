@@ -109,9 +109,9 @@ export const legalContent = {
         ],
       },
       {
-        heading: 'Equipos informáticos',
+        heading: 'Visibilidad y resultados',
         paragraphs: [
-          'La disponibilidad, el precio y el tiempo de entrega de los equipos se confirman al momento de la cotización. La garantía se rige por las condiciones del fabricante o proveedor. No prometemos plazos ni existencias hasta que la cotización esté confirmada.',
+          'Los servicios de SEO y GEO buscan mejorar la presencia del negocio en buscadores y asistentes de inteligencia artificial, pero ningún proveedor legítimo puede garantizar una posición concreta ni una respuesta específica de un modelo de IA. Los informes se basan en métricas reales de visitas, consultas y conversiones.',
         ],
       },
       {

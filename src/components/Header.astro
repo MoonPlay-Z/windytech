@@ -1,18 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { content, site, whatsappLink } from '../data/site';
-import type { CustomerSession } from '../lib/customer-auth';
 
-interface Props {
-  customer?: CustomerSession | null;
-}
-
-const { customer } = Astro.props;
 const t = content;
 const homeHref = '/';
 const navAria = 'Navegación principal';
-const markAlt = 'Windytech — desarrollo de software y automatización';
-const isLoggedIn = Boolean(customer);
+const markAlt = 'Windytech — SEO, GEO, webs, automatizaciones y software';
 ---
 
 <div class="campaign-bar">
@@ -48,22 +41,6 @@ const isLoggedIn = Boolean(customer);
       {t.nav.items.map((item) => (
         <a href={item.href.startsWith('/') ? item.href : `${homeHref}${item.href}`}>{item.label}</a>
       ))}
-      <div class="nav-account">
-        {isLoggedIn && customer ? (
-          <>
-            <a href="/cuenta/perfil/">Mi perfil</a>
-            <a href="/cuenta/editar-perfil/">Modificar perfil</a>
-            <button type="button" class="nav-account-logout" data-logout-button>
-              Cerrar sesión
-            </button>
-          </>
-        ) : (
-          <>
-            <a href="/cuenta/login/">Iniciar sesión</a>
-            <a href="/cuenta/registro/">Registrarse</a>
-          </>
-        )}
-      </div>
       <a
         class="btn btn-primary nav-cta"
         href={whatsappLink(t.whatsapp.general)}
@@ -77,83 +54,6 @@ const isLoggedIn = Boolean(customer);
     </nav>
 
     <div class="header-actions">
-      {isLoggedIn && customer ? (
-        <>
-          <div class="profile-menu" data-profile-menu>
-            <button
-              type="button"
-              class="btn btn-sm btn-outline profile-trigger"
-              aria-haspopup="menu"
-              aria-expanded="false"
-              aria-label={`Menú de cuenta de ${customer.name}`}
-              data-profile-toggle
-            >
-              <span class="profile-name">{customer.name}</span>
-              <Icon name="chevron-down" size={14} />
-            </button>
-            <div class="profile-dropdown" data-profile-dropdown hidden>
-              <a class="dropdown-item" href="/cuenta/seguimientos/" data-profile-close>
-                <Icon name="package" size={14} />
-                <span>Mis seguimientos</span>
-              </a>
-              <a class="dropdown-item" href="/cuenta/perfil/" data-profile-close>
-                <Icon name="user" size={14} />
-                <span>Mi perfil</span>
-              </a>
-              <a class="dropdown-item" href="/cuenta/editar-perfil/" data-profile-close>
-                <Icon name="edit" size={14} />
-                <span>Modificar perfil</span>
-              </a>
-              <a class="dropdown-item" href="/cuenta/cambiar-contrasena/" data-profile-close>
-                <Icon name="lock" size={14} />
-                <span>Cambiar contraseña</span>
-              </a>
-              <hr class="dropdown-divider" />
-              <button
-                class="dropdown-item dropdown-item--danger"
-                type="button"
-                data-logout-button
-              >
-                <Icon name="log-out" size={14} />
-                <span>Salir</span>
-              </button>
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          <a
-            class="btn btn-sm btn-outline header-account"
-            href="/cuenta/login/"
-            aria-label="Iniciar sesión"
-          >
-            Iniciar sesión
-          </a>
-          <a
-            class="btn btn-sm btn-outline header-account"
-            href="/cuenta/registro/"
-            aria-label="Registrarse"
-          >
-            Registrarse
-          </a>
-        </>
-      )}
-      <a
-        class="cart-link notifications-link"
-        href="/cuenta/seguimientos/"
-        aria-label="Mis novedades y seguimientos"
-      >
-        <Icon name="bell" size={20} />
-        <span class="nav-badge" data-notifications-badge hidden>0</span>
-      </a>
-      <a
-        class="cart-link"
-        href={'/carrito/'}
-        aria-label={'Ver carrito'}
-      >
-        <Icon name="shopping-cart" size={20} />
-        <span class="cart-count" data-cart-count hidden>0</span>
-      </a>
       <button
         type="button"
         class="menu-toggle"
@@ -206,69 +106,6 @@ const isLoggedIn = Boolean(customer);
       }, { signal });
     }
 
-    /* --- Menú de perfil desplegable --- */
-    const profileToggle = document.querySelector<HTMLButtonElement>('[data-profile-toggle]');
-    const profileMenu = document.querySelector<HTMLElement>('[data-profile-menu]');
-    const profileDropdown = document.querySelector<HTMLElement>('[data-profile-dropdown]');
-
-    if (profileToggle && profileMenu && profileDropdown) {
-      const closeDropdown = () => {
-        profileToggle.setAttribute('aria-expanded', 'false');
-        profileDropdown.hidden = true;
-        profileMenu.removeAttribute('data-open');
-      };
-
-      profileToggle.addEventListener('click', (event) => {
-        event.stopPropagation();
-        const isOpen = profileToggle.getAttribute('aria-expanded') === 'true';
-        if (isOpen) {
-          closeDropdown();
-        } else {
-          profileToggle.setAttribute('aria-expanded', 'true');
-          profileDropdown.hidden = false;
-          profileMenu.setAttribute('data-open', 'true');
-        }
-      }, { signal });
-
-      // Cerrar al hacer clic en cualquier opción del menú
-      profileDropdown.querySelectorAll('[data-profile-close]').forEach((link) => {
-        link.addEventListener('click', () => closeDropdown(), { signal });
-      });
-
-      // Cerrar al hacer clic fuera
-      document.addEventListener('click', (event) => {
-        if (!profileMenu.contains(event.target as Node)) {
-          closeDropdown();
-        }
-      }, { signal });
-
-      // Cerrar con Escape
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeDropdown();
-      }, { signal });
-    }
-
-    /* --- Cerrar sesión (menú de perfil y botón de la página de cuenta) --- */
-    const logoutButtons = document.querySelectorAll<HTMLButtonElement>('[data-logout-button]');
-    logoutButtons.forEach((button) => {
-      button.addEventListener('click', async () => {
-        logoutButtons.forEach((item) => (item.disabled = true));
-        try {
-          const response = await fetch('/api/auth/logout', {
-            method: 'POST',
-            credentials: 'same-origin',
-          });
-          const data = (await response.json().catch(() => null)) as { error?: string } | null;
-          if (!response.ok) {
-            throw new Error(data?.error || `No se pudo cerrar la sesión (${response.status}).`);
-          }
-          window.location.assign('/cuenta/login/');
-        } catch (error) {
-          logoutButtons.forEach((item) => (item.disabled = false));
-          alert(error instanceof Error ? error.message : 'No se pudo cerrar la sesión.');
-        }
-      }, { signal });
-    });
   }
 
   initHeader();

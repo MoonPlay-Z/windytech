@@ -51,16 +51,16 @@ export const aboutContent: AboutContent = {
   eyebrow: 'ACERCA DE WINDY TECH',
   homeTitle: 'Un estudio que construye, automatiza y posiciona',
   homeText:
-    'Windytech es un estudio digital que ayuda a negocios a vender más y trabajar mejor. Diseñamos software a medida, automatizamos WhatsApp, creamos páginas web y acompañamos con marketing, SEO y equipos informáticos.',
+    'Windytech es un estudio digital que ayuda a negocios a vender más y trabajar mejor. Trabajamos SEO y GEO, automatizamos procesos, creamos páginas y sitios web, landing pages y software a medida.',
   homeCta: 'Conoce más sobre Windytech',
   homeFacts: [
     {
       label: 'Qué hacemos',
-      value: 'Software, automatización de WhatsApp, webs, SEO y equipos.',
+      value: 'SEO, GEO, automatizaciones, webs, landing pages y software a medida.',
     },
     {
       label: 'Dónde trabajamos',
-      value: 'Servicios digitales en todo el mundo; redes y equipos en Venezuela.',
+      value: 'Servicios digitales remotos para clientes de cualquier país.',
     },
     {
       label: 'Idiomas',
@@ -71,15 +71,15 @@ export const aboutContent: AboutContent = {
       value: 'Alcance, precio y fechas por escrito antes de empezar.',
     },
   ],
-  pageTitle: 'Acerca de Windytech | Software, automatización y marketing',
+  pageTitle: 'Acerca de Windytech | SEO, GEO, webs, automatizaciones y software',
   pageDescription:
-    'Windytech es un estudio de software a medida, automatización de WhatsApp, páginas web y marketing digital. Conoce qué hacemos y cómo trabajamos.',
+    'Windytech es un estudio de servicios digitales: SEO, GEO, automatizaciones, páginas web, landing pages y software a medida. Conoce qué hacemos y cómo trabajamos.',
   pageH1: 'Acerca de Windytech',
   intro:
-    'Windytech es un estudio digital que diseña, construye y posiciona soluciones para negocios: software a medida, automatización de WhatsApp, páginas web, marketing y equipos informáticos.',
+    'Windytech es un estudio digital que diseña, construye y posiciona soluciones para negocios: SEO, GEO, automatizaciones, páginas y sitios web, landing pages y software a medida.',
   definitionTitle: '¿Qué es Windytech?',
   definition: [
-    'Windytech es una empresa de servicios digitales con base en Venezuela que trabaja con clientes de cualquier país de forma remota. Su equipo desarrolla aplicaciones y herramientas a la medida, automatiza la atención por WhatsApp Business, crea sitios web y landing pages, y complementa el trabajo con SEO, publicidad y equipamiento informático.',
+    'Windytech es una empresa de servicios digitales con base en Venezuela que trabaja con clientes de cualquier país de forma remota. Su equipo desarrolla aplicaciones y herramientas a la medida, automatiza procesos y la atención por WhatsApp Business, crea sitios web y landing pages, y trabaja la visibilidad en buscadores y en motores generativos de IA.',
     'Trabaja con emprendimientos, pequeñas empresas, negocios en crecimiento y compañías con varias sedes. Cada proyecto se cotiza con alcance cerrado, precio claro y fechas definidas, y se atiende directamente con las personas que ejecutan el trabajo.',
   ],
   missionTitle: 'Nuestra misión',
@@ -100,9 +100,9 @@ export const aboutContent: AboutContent = {
     'Desarrollo de software a medida: paneles, aplicaciones web, integraciones y herramientas internas.',
     'Automatización de WhatsApp Business: respuestas, pedidos, citas y seguimiento.',
     'Landing pages y sitios web rápidos, claros y pensados para convertir visitas en clientes.',
-    'Marketing, SEO y publicidad para atraer clientes y medir resultados.',
-    'Redes e infraestructura para oficinas y locales, disponible en Venezuela.',
-    'Venta y asesoría de equipos informáticos para empresas y emprendimientos.',
+    'Servicios de SEO y GEO para aparecer en buscadores y en motores de IA.',
+    'Creación de páginas y sitios web y landing pages enfocadas en convertir.',
+    'Software a medida e integraciones para ordenar la operación del negocio.',
   ],
   processTitle: 'Cómo trabaja Windytech',
   process: [
@@ -133,8 +133,8 @@ export const aboutContent: AboutContent = {
   ],
   coverageTitle: 'Cobertura e idiomas',
   coverage: [
-    'Los servicios digitales —software, web, automatización, marketing y SEO— se prestan de forma remota para clientes de cualquier país.',
-    'La instalación de redes, la infraestructura y la entrega física de equipos se coordinan únicamente en Venezuela.',
+    'Todos los servicios —SEO, GEO, automatizaciones, páginas web, landing pages y software— se prestan de forma remota para clientes de cualquier país.',
+    'Las reuniones y entregas se coordinan por videollamada y el seguimiento se hace por WhatsApp.',
     'La atención y la documentación de los proyectos están disponibles en español e inglés.',
   ],
   companyCardTitle: 'Ficha de la empresa',
@@ -153,15 +153,15 @@ export const aboutContent: AboutContent = {
     { label: 'Nombre', value: 'Windytech' },
     {
       label: 'Actividad',
-      value: 'Desarrollo de software, automatización, diseño web, marketing digital y equipos informáticos.',
+      value: 'SEO, GEO, automatizaciones, creación de páginas web, landing pages y software a medida.',
     },
     { label: 'Fundación', value: site.foundingDate },
     {
       label: 'Cobertura',
-      value: 'Servicios digitales en todo el mundo. Redes, infraestructura y equipos en Venezuela.',
+      value: 'Servicios digitales remotos para clientes de cualquier país.',
     },
     { label: 'Idiomas', value: 'Español e inglés' },
-    { label: 'Medios de pago', value: 'Binance y PayPal' },
+    { label: 'Cotización', value: 'Por WhatsApp, con alcance y precio por escrito' },
     { label: 'Contacto', value: sharedContact },
     { label: 'Sitio web', value: site.domain },
   ],

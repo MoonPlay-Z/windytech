@@ -1,13 +1,9 @@
 ---
 import AdminLayout from '../../components/admin/AdminLayout.astro';
 import { sessionFromRequest } from '../../lib/auth';
-import { availabilityLabel } from '../../lib/admin-labels';
 import {
-  countLeadsByStatus,
-  countQuotesByStatus,
-  countTrackingsByStatus,
+  listLeads,
   listPostsAdmin,
-  listProductsAdmin,
   listProjectsAdmin,
   listServicePlansAdmin,
 } from '../../lib/db/queries';
@@ -20,41 +16,23 @@ if (!admin) {
   return Astro.redirect('/admin/login/', 302);
 }
 
-const [products, projects, posts, quotes, plans, leads, trackings] = await Promise.all([
-  listProductsAdmin(),
+const [leads, projects, posts, plans] = await Promise.all([
+  listLeads(),
   listProjectsAdmin(),
   listPostsAdmin(),
-  countQuotesByStatus(),
   listServicePlansAdmin(),
-  countLeadsByStatus(),
-  countTrackingsByStatus(),
 ]);
 
-const embudo = [
-  { label: 'Consultas recibidas', value: leads.new ?? 0, key: 'newLeads', href: '/admin/leads/' },
-  {
-    label: 'Cotizaciones',
-    value: Object.values(quotes).reduce((a, b) => a + b, 0),
-    key: 'quotes',
-    href: '/admin/cotizaciones/',
-  },
-  { label: 'Cotizaciones nuevas', value: quotes.NEW ?? 0, key: 'newQuotes', href: '/admin/cotizaciones/' },
-  { label: 'Cerradas (aceptadas)', value: quotes.CLOSED ?? 0, key: 'closedQuotes', href: '/admin/cotizaciones/' },
-  {
-    label: 'Seguimientos activos',
-    value: Object.entries(trackings)
-      .filter(([status]) => status !== 'entregado' && status !== 'cancelado')
-      .reduce((a, [, b]) => a + b, 0),
-    key: 'trackingsActive',
-    href: '/admin/seguimientos/',
-  },
-  {
-    label: 'Equipos entregados',
-    value: trackings.entregado ?? 0,
-    key: 'trackingsDelivered',
-    href: '/admin/seguimientos/',
-  },
-];
+const nuevos = leads.filter((lead) => lead.status === 'new').length;
+const contactados = leads.filter((lead) => lead.status === 'contacted').length;
+
+const fecha = (value: string) =>
+  new Intl.DateTimeFormat('es-VE', {
+    day: '2-digit',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(value));
 ---
 
 <AdminLayout title="Resumen" admin={admin} active="dashboard">
@@ -62,9 +40,9 @@ const embudo = [
     <div>
       <p class="admin-welcome-kicker">CENTRO DE OPERACIONES</p>
       <h2>Hola, {admin.email.split('@')[0]}</h2>
-      <p>Este es el resumen de actividad de tu tienda.</p>
+      <p>Este es el resumen de actividad de tus servicios.</p>
     </div>
-    <a class="admin-btn" href="/admin/productos/nuevo/">+ Añadir producto</a>
+    <a class="admin-btn" href="/admin/leads/">Ver consultas</a>
   </section>
 
   <div
@@ -73,19 +51,19 @@ const embudo = [
     data-live-url="/api/admin/live/stats"
     data-live-interval="20000"
   >
-    <a class="admin-stat admin-stat--products" href="/admin/productos/">
-      <span class="admin-stat-icon" aria-hidden="true">▦</span>
-      <span class="admin-stat-label">CATÁLOGO</span>
-      <strong data-live-key="products">{products.length}</strong>
-      <span class="admin-stat-caption">Productos registrados</span>
-      <span class="admin-stat-link">Ver productos <span aria-hidden="true">→</span></span>
-    </a>
-    <a class="admin-stat admin-stat--quotes" href="/admin/cotizaciones/">
-      <span class="admin-stat-icon" aria-hidden="true">◷</span>
+    <a class="admin-stat admin-stat--leads" href="/admin/leads/">
+      <span class="admin-stat-icon" aria-hidden="true">◎</span>
       <span class="admin-stat-label">PENDIENTES</span>
-      <strong data-live-key="newQuotes">{quotes.NEW ?? 0}</strong>
-      <span class="admin-stat-caption">Cotizaciones nuevas</span>
-      <span class="admin-stat-link">Revisar solicitudes <span aria-hidden="true">→</span></span>
+      <strong data-live-key="newLeads">{nuevos}</strong>
+      <span class="admin-stat-caption">Consultas nuevas</span>
+      <span class="admin-stat-link">Responder consultas <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="admin-stat admin-stat--quotes" href="/admin/leads/">
+      <span class="admin-stat-icon" aria-hidden="true">◷</span>
+      <span class="admin-stat-label">EN CURSO</span>
+      <strong data-live-key="contactedLeads">{contactados}</strong>
+      <span class="admin-stat-caption">Consultas contactadas</span>
+      <span class="admin-stat-link">Ver consultas <span aria-hidden="true">→</span></span>
     </a>
     <a class="admin-stat admin-stat--projects" href="/admin/proyectos/">
       <span class="admin-stat-icon" aria-hidden="true">◇</span>
@@ -101,19 +79,19 @@ const embudo = [
       <span class="admin-stat-caption">Publicaciones</span>
       <span class="admin-stat-link">Gestionar contenido <span aria-hidden="true">→</span></span>
     </a>
-    <a class="admin-stat admin-stat--leads" href="/admin/leads/">
-      <span class="admin-stat-icon" aria-hidden="true">◎</span>
-      <span class="admin-stat-label">CONSULTAS</span>
-      <strong data-live-key="newLeads">{leads.new ?? 0}</strong>
-      <span class="admin-stat-caption">Consultas nuevas</span>
-      <span class="admin-stat-link">Ver consultas <span aria-hidden="true">→</span></span>
-    </a>
     <a class="admin-stat admin-stat--services" href="/admin/servicios/">
       <span class="admin-stat-icon" aria-hidden="true">◈</span>
       <span class="admin-stat-label">PAQUETES</span>
-      <strong data-live-key="services">{plans.length}</strong>
+      <strong data-live-key="plans">{plans.length}</strong>
       <span class="admin-stat-caption">Paquetes de servicio</span>
       <span class="admin-stat-link">Ver paquetes <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="admin-stat admin-stat--services" href="/admin/leads/">
+      <span class="admin-stat-icon" aria-hidden="true">◉</span>
+      <span class="admin-stat-label">TOTALES</span>
+      <strong data-live-key="leads">{leads.length}</strong>
+      <span class="admin-stat-caption">Consultas recibidas</span>
+      <span class="admin-stat-link">Ver todas <span aria-hidden="true">→</span></span>
     </a>
   </div>
 
@@ -125,62 +103,36 @@ const embudo = [
       </div>
     </div>
     <div class="admin-quick-links">
-      <a href="/admin/productos/nuevo/"><span>＋</span><strong>Añadir producto</strong><small>Incorpora un artículo al catálogo</small></a>
-      <a href="/admin/cotizaciones/"><span>↗</span><strong>Ver cotizaciones</strong><small>Responde solicitudes de clientes</small></a>
+      <a href="/admin/servicios/nuevo/"><span>＋</span><strong>Nuevo paquete</strong><small>Define precio, alcance y tiempos</small></a>
       <a href="/admin/publicaciones/"><span>✎</span><strong>Crear publicación</strong><small>Actualiza el contenido del sitio</small></a>
+      <a href="/admin/proyectos/nuevo/"><span>◇</span><strong>Nuevo proyecto</strong><small>Muestra un caso de éxito</small></a>
     </div>
   </section>
 
   <section class="admin-card">
     <div class="admin-card-heading">
       <div>
-        <p class="admin-section-kicker">EMBUDO</p>
-        <h2>De la consulta a la entrega</h2>
+        <p class="admin-section-kicker">SOLICITUDES</p>
+        <h2>Últimas consultas</h2>
       </div>
-    </div>
-    <div
-      class="admin-funnel"
-      data-live-values
-      data-live-url="/api/admin/live/stats"
-      data-live-interval="20000"
-    >
-      {embudo.map((paso) => (
-        <a class="admin-funnel-step" href={paso.href}>
-          <strong data-live-key={paso.key}>{paso.value}</strong>
-          <span>{paso.label}</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="admin-card">
-    <div class="admin-card-heading">
-      <div>
-        <p class="admin-section-kicker">INVENTARIO</p>
-        <h2>Estado del catálogo</h2>
-      </div>
-      <a class="admin-text-link" href="/admin/productos/">Ver todo <span aria-hidden="true">→</span></a>
+      <a class="admin-text-link" href="/admin/leads/">Ver todo <span aria-hidden="true">→</span></a>
     </div>
     <div class="admin-table-wrap">
       <table class="admin-table">
         <thead>
-          <tr><th scope="col">Producto</th><th scope="col">Precio</th><th scope="col">Disponibilidad</th><th scope="col">Estado</th></tr>
+          <tr><th scope="col">Cliente</th><th scope="col">Servicio</th><th scope="col">Estado</th><th scope="col">Recibida</th></tr>
         </thead>
         <tbody>
-          {products.slice(0, 8).map((product) => (
+          {leads.slice(0, 8).map((lead) => (
             <tr>
-              <td><a href={`/admin/productos/${product.id}/`}>{product.name}</a></td>
-              <td>${(product.priceCents / 100).toFixed(2)} USD</td>
-              <td><span class="admin-badge">{availabilityLabel(product.availability)}</span></td>
-              <td>
-                <span class:list={['admin-active-state', { 'is-inactive': !product.isActive }]}>
-                  <span></span>{product.isActive ? 'Activo' : 'Inactivo'}
-                </span>
-              </td>
+              <td>{lead.name}</td>
+              <td>{lead.service || 'Sin especificar'}</td>
+              <td><span class="admin-badge">{lead.status}</span></td>
+              <td class="nowrap">{fecha(lead.createdAt)}</td>
             </tr>
           ))}
-          {products.length === 0 && (
-            <tr><td colspan="4">Aún no hay productos. <a href="/admin/productos/nuevo/">Crea el primero</a>.</td></tr>
+          {leads.length === 0 && (
+            <tr><td colspan="4">Aún no hay consultas. Aparecen aquí las que llegan por el formulario de contacto.</td></tr>
           )}
         </tbody>
       </table>

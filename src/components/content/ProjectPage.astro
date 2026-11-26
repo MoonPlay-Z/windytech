@@ -2,7 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ShareBar from '../ShareBar.astro';
 import { site, whatsappLink } from '../../data/site';
-import { projectsPath, type ProjectSummary } from '../../lib/catalog';
+import {
+  blogPath,
+  projectsPath,
+  type PostSummary,
+  type ProjectSummary,
+} from '../../lib/catalog';
 import { projectImage } from '../../lib/cloudinary';
 import { renderMarkdown } from '../../lib/markdown';
 import '../../styles/catalog.css';
@@ -10,9 +15,11 @@ import '../../styles/detail.css';
 
 interface Props {
   project: ProjectSummary;
+  relatedProjects?: ProjectSummary[];
+  relatedPosts?: PostSummary[];
 }
 
-const { project } = Astro.props;
+const { project, relatedProjects = [], relatedPosts = [] } = Astro.props;
 const listHref = projectsPath();
 const href = `${listHref}${project.slug}/`;
 const cover = project.coverPublicId ? projectImage(project.coverPublicId, 1600) : null;
@@ -124,4 +131,31 @@ const schema = {
       />
     </div>
   </section>
+
+  {(relatedProjects.length > 0 || relatedPosts.length > 0) && (
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>Más casos y artículos de Windytech</h2>
+          <p>Proyectos reales y guías para resolver necesidades parecidas.</p>
+        </div>
+        <div class="service-grid">
+          {relatedProjects.map((item) => (
+            <article class="card">
+              <h3><a href={`${projectsPath()}${item.slug}/`}>{item.title}</a></h3>
+              <p>{item.summary}</p>
+              <a class="text-link" href={`${projectsPath()}${item.slug}/`}>Ver proyecto</a>
+            </article>
+          ))}
+          {relatedPosts.map((item) => (
+            <article class="card">
+              <h3><a href={`${blogPath()}${item.slug}/`}>{item.title}</a></h3>
+              <p>{item.excerpt}</p>
+              <a class="text-link" href={`${blogPath()}${item.slug}/`}>Leer artículo</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>

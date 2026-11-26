@@ -41,7 +41,9 @@ const copyUrl = trackedUrl(url, 'copy', campaign);
         <a
           href={link.href}
           target="_blank"
-          rel="noopener noreferrer"
+          rel={link.id === 'facebook' || link.id === 'linkedin'
+            ? 'nofollow noopener noreferrer'
+            : 'noopener noreferrer'}
           aria-label={link.label}
           data-share-channel={link.id}
           data-track={`share-${link.id}`}

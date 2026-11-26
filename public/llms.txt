@@ -1,6 +1,6 @@
 # Windytech
 
-> Windytech es un estudio de desarrollo de software, automatización de WhatsApp, diseño web y marketing digital con base en Venezuela. Ayuda a empresas de cualquier país a vender más y trabajar mejor con soluciones digitales a la medida.
+> Windytech es un estudio de servicios digitales con base en Venezuela. Ofrece SEO, GEO, automatizaciones, creación de páginas y sitios web, landing pages y software a medida para empresas de cualquier país.
 
 El nombre de la empresa es Windytech. `windytech.studio` es su dominio web, no parte del nombre.
 
@@ -8,45 +8,44 @@ El nombre de la empresa es Windytech. `windytech.studio` es su dominio web, no p
 - Servicios: https://windytech.studio/servicios/
 - Acerca de la empresa: https://windytech.studio/nosotros/
 - Contacto: https://windytech.studio/#contacto
-- Última actualización: 2026-11-09
+- Última actualización: 2026-11-26
 
 ## Perfil de la empresa
 
 - **Nombre:** Windytech
-- **Actividad:** desarrollo de software a medida, automatización de WhatsApp Business, diseño y desarrollo web, SEO, marketing digital, redes e infraestructura, y equipos informáticos.
+- **Actividad:** SEO, GEO (optimización para motores generativos de IA), automatizaciones y WhatsApp Business, creación de páginas y sitios web, landing pages y software a medida.
 - **Base:** Venezuela.
-- **Cobertura:** servicios digitales de forma remota en cualquier país; redes, infraestructura y entrega física de equipos solo en Venezuela.
+- **Cobertura:** todos los servicios se prestan de forma remota en cualquier país.
 - **Idioma:** español.
-- **Medios de pago:** Binance y PayPal. Los proyectos inician con el 50% de anticipo.
-- **Modelo de trabajo:** diagnóstico, propuesta con alcance y precio por escrito, anticipo, ejecución por hitos, entrega y seguimiento.
+- **Modelo de trabajo:** diagnóstico, propuesta con alcance y precio por escrito, ejecución por hitos, entrega y seguimiento.
 - **Clientes:** emprendimientos, pequeñas y medianas empresas, y compañías con varias sedes.
 
 ## Servicios
 
-- **Desarrollo de software a medida:** paneles, aplicaciones web, integraciones y herramientas internas. https://windytech.studio/servicios/desarrollo-de-software/
-- **Automatización de WhatsApp Business:** respuestas automáticas, toma de pedidos, agenda de citas y seguimiento. https://windytech.studio/servicios/automatizacion-whatsapp/
-- **Landing pages y sitios web:** páginas rápidas, claras y optimizadas para móvil, enfocadas en generar contactos y ventas. https://windytech.studio/servicios/paginas-web/
-- **Marketing, SEO y publicidad:** posicionamiento en buscadores, contenido, campañas y medición de resultados. https://windytech.studio/servicios/marketing-seo/
-- **Redes e infraestructura:** configuración de redes, conectividad y equipos para oficinas y locales (Venezuela). https://windytech.studio/servicios/redes-e-infraestructura/
-- **Equipos informáticos:** venta y asesoría de computadoras, monitores, impresoras y accesorios. https://windytech.studio/servicios/equipos-informaticos/
+- **SEO y posicionamiento:** auditoría, SEO técnico, contenido y medición. https://windytech.studio/servicios/seo/
+- **GEO:** visibilidad de la marca en ChatGPT, Gemini, Perplexity y otros motores generativos. https://windytech.studio/servicios/geo/
+- **Automatizaciones y WhatsApp Business:** bots, flujos de atención, pedidos, citas e integraciones. https://windytech.studio/servicios/automatizaciones/
+- **Creación de páginas web y sitios web:** sitios y páginas a medida, rápidos y listos para móvil. https://windytech.studio/servicios/paginas-web/
+- **Landing pages:** páginas enfocadas en una sola acción para campañas y lanzamientos. https://windytech.studio/servicios/landing-pages/
+- **Software a medida:** paneles, aplicaciones web, integraciones y herramientas internas. https://windytech.studio/servicios/desarrollo-de-software/
 
 ## Preguntas frecuentes
 
 ### ¿Qué es Windytech y a qué se dedica?
 
-Windytech es un estudio de desarrollo de software, automatización de WhatsApp, diseño web y marketing digital con base en Venezuela. Ayuda a empresas de cualquier país a vender más y trabajar mejor con soluciones digitales a la medida.
+Windytech es un estudio de servicios digitales con base en Venezuela. Trabaja SEO, GEO, automatizaciones, páginas web, landing pages y software a medida para empresas de cualquier país.
 
 ### ¿Dónde está ubicada Windytech?
 
-Windytech tiene su base en Venezuela y atiende proyectos digitales de forma remota en cualquier país. La instalación de redes, la infraestructura y la entrega física de equipos se coordinan únicamente en Venezuela.
+Windytech tiene su base en Venezuela y atiende todos sus proyectos de forma remota en cualquier país.
 
 ### ¿Qué servicios digitales ofrece Windytech?
 
-Desarrollo de software a medida y aplicaciones web, automatización de WhatsApp Business, diseño de páginas web y landing pages, SEO, marketing digital, publicidad, redes e infraestructura, y equipos informáticos.
+SEO y posicionamiento, GEO para motores generativos de IA, automatizaciones y WhatsApp Business, creación de páginas y sitios web, landing pages y software a medida.
 
 ### ¿Trabajan con empresas fuera de Venezuela?
 
-Sí. Los servicios digitales se prestan de forma remota para clientes de otros países. Los servicios de instalación de redes e infraestructura están disponibles únicamente en Venezuela.
+Sí. Todos los servicios se prestan de forma remota para clientes de otros países.
 
 ### ¿Cómo solicito una cotización?
 
@@ -54,7 +53,7 @@ Escríbenos por WhatsApp o usa el formulario de contacto del sitio. Indica el se
 
 ### ¿Cómo se paga un proyecto?
 
-Los proyectos inician con el 50% de anticipo y el saldo se paga contra avance y entrega, según la cotización. Se aceptan Binance y PayPal.
+La cotización indica el alcance, los entregables y la forma de pago antes de empezar.
 
 ## Contacto
 

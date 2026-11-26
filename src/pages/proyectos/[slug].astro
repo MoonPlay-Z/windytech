@@ -1,11 +1,21 @@
 ---
-import ProjectPage from '../../components/catalog/ProjectPage.astro';
-import { getProject } from '../../lib/db/queries';
+import ProjectPage from '../../components/content/ProjectPage.astro';
+import { getProject, getPosts, getProjects } from '../../lib/db/queries';
+import { notFoundResponse } from '../../lib/not-found';
 
 export const prerender = false;
 
-const project = await getProject(Astro.params.slug ?? '');
-if (!project) return Astro.redirect('/proyectos/', 302);
+const slug = Astro.params.slug ?? '';
+const [project, projects, posts] = await Promise.all([
+  getProject(slug),
+  getProjects(),
+  getPosts(),
+]);
+if (!project) return notFoundResponse(Astro);
 ---
 
-<ProjectPage project={project} />
+<ProjectPage
+  project={project}
+  relatedProjects={projects.filter((item) => item.slug !== slug).slice(0, 3)}
+  relatedPosts={posts.slice(0, 3)}
+/>

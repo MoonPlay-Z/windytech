@@ -18,21 +18,26 @@ Guía práctica para verificar, indexar y medir el sitio. Está adaptada a Windy
 | Guía SEO/GEO | `documentacion/SEO-GEO.md` |
 | Panel | https://search.google.com/search-console |
 
-Páginas incluidas en el sitemap (se genera en cada build, hoy 22 URLs):
+Páginas incluidas en el sitemap (se genera en cada build; son 28 URLs contando
+servicios, ciudades, blog y proyectos):
 
 ```
-/                          /en/
-/servicios/                /en/services/
-/servicios/desarrollo-de-software/                    /en/services/custom-software-development/
-/servicios/automatizacion-whatsapp/                   /en/services/whatsapp-automation/
-/servicios/paginas-web/                               /en/services/web-design/
-/servicios/marketing-seo/                             /en/services/seo-marketing/
-/servicios/redes-e-infraestructura/                   /en/services/networks-infrastructure/
-/servicios/equipos-informaticos/                      /en/services/it-equipment/
-/nosotros/                 /en/about/
+/
+/servicios/
+/servicios/seo/
+/servicios/geo/
+/servicios/automatizaciones/
+/servicios/paginas-web/
+/servicios/landing-pages/
+/servicios/desarrollo-de-software/
+/nosotros/
 /legal/privacidad/         /legal/terminos/
-/en/legal/privacy/         /en/legal/terms/
+/<ciudad>/  (10 páginas locales)
+/blog/  y  /blog/<slug>/
+/proyectos/  y  /proyectos/<slug>/
 ```
+
+El sitio es solo en español: las antiguas rutas `/en/*` redirigen con 301.
 
 ---
 

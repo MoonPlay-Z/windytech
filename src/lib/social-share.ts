@@ -9,12 +9,12 @@ import {
 /**
  * Tarjetas para compartir en WhatsApp, Facebook, X, LinkedIn y Telegram.
  *
- * Hay una tarjeta global y, opcionalmente, una por producto y por cada
- * página de /servicios/.... La tarjeta se dibuja en el navegador y se guarda
+ * Hay una tarjeta global y, opcionalmente, una por cada página de
+ * /servicios/.... La tarjeta se dibuja en el navegador y se guarda
  * como JPEG en Cloudinary; aquí solo se guarda su configuración.
  */
 
-export type SocialShareEntityType = 'global' | 'product' | 'service';
+export type SocialShareEntityType = 'global' | 'service';
 export type SocialShareFormat = 'landscape' | 'square';
 
 export type SocialShareConfig = {
@@ -107,7 +107,7 @@ export const socialShareConfigSchema = z.object({
 });
 
 export const socialSharePayloadSchema = z.object({
-  entityType: z.enum(['global', 'product', 'service']),
+  entityType: z.enum(['global', 'service']),
   entityId: z.string().trim().max(120).default(''),
   config: socialShareConfigSchema,
 });
@@ -220,7 +220,6 @@ export async function getGlobalSocialShare(): Promise<SocialShareCardState> {
  * Tarjeta que debe usar una página.
  *
  * - global: solo si la tarjeta global está activa.
- * - product: su tarjeta, o la global si se pide el respaldo (producto sin foto).
  * - service: su tarjeta o la global.
  */
 export async function getSocialShareForPage(
@@ -245,7 +244,7 @@ export async function getSocialShareForPage(
 
 /** Ids con tarjeta propia, para marcar los listados del panel. */
 export async function listSocialShareEntityIds(
-  type: 'product' | 'service',
+  type: 'service',
 ): Promise<Set<string>> {
   const rows = await cards();
   return new Set(

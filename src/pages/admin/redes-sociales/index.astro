@@ -2,7 +2,6 @@
 import AdminLayout from '../../../components/admin/AdminLayout.astro';
 import SocialShareEditor from '../../../components/admin/SocialShareEditor.astro';
 import { sessionFromRequest } from '../../../lib/auth';
-import { listProductsAdmin } from '../../../lib/db/queries';
 import { getGlobalSocialShare, listSocialShareEntityIds } from '../../../lib/social-share';
 import { services } from '../../../data/services';
 
@@ -12,88 +11,18 @@ const admin = await sessionFromRequest(Astro.request);
 if (!admin) return Astro.redirect('/admin/login/', 302);
 
 const global = await getGlobalSocialShare();
-const [products, productOverrides, serviceOverrides] = await Promise.all([
-  listProductsAdmin(),
-  listSocialShareEntityIds('product'),
-  listSocialShareEntityIds('service'),
-]);
+const serviceOverrides = await listSocialShareEntityIds('service');
 ---
 
 <AdminLayout title="Redes sociales" admin={admin} active="social">
   <SocialShareEditor
     entityType="global"
     title="Tarjeta global para compartir"
-    description="Se usa en la portada, servicios, catálogo, contacto y el resto de páginas generales. Los productos con foto y las publicaciones conservan su propia imagen."
+    description="Se usa en la portada, servicios, contacto y el resto de páginas generales. Las publicaciones y proyectos con portada conservan su propia imagen."
     config={global.config}
     hasOverride={global.exists}
     pageLabel="windytech.studio"
   />
-
-  <section class="admin-card">
-    <div class="admin-card-heading">
-      <div>
-        <span class="admin-overline">PRODUCTOS</span>
-        <h2>Tarjetas por producto</h2>
-        <p class="admin-hint">
-          Si no personalizas un producto, al compartirlo se mantiene la foto de su ficha.
-        </p>
-      </div>
-      <input
-        class="admin-filter"
-        type="search"
-        placeholder="Buscar producto…"
-        data-share-filter="[data-share-products]"
-        aria-label="Buscar producto"
-      />
-    </div>
-
-    {
-      products.length === 0 ? (
-        <p class="admin-hint">Todavía no hay productos en el catálogo.</p>
-      ) : (
-        <div class="admin-table-wrap">
-          <table class="admin-table" data-share-products>
-            <thead>
-              <tr>
-                <th>Producto</th>
-                <th>Ruta</th>
-                <th>Tarjeta</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {products.map((product) => (
-                <tr data-search={`${product.name} ${product.brand} ${product.model} ${product.sku}`.toLowerCase()}>
-                  <td>
-                    <strong>{product.name || product.model}</strong>
-                    <br />
-                    <small class="admin-hint">
-                      {product.brand} {product.model}
-                    </small>
-                  </td>
-                  <td>
-                    <small class="admin-hint">/catalogo/{product.slug}/</small>
-                  </td>
-                  <td>
-                    {productOverrides.has(String(product.id)) ? (
-                      <span class="admin-badge">Personalizada</span>
-                    ) : (
-                      <span class="admin-hint">Foto del producto</span>
-                    )}
-                  </td>
-                  <td>
-                    <a href={`/admin/redes-sociales/producto/${product.id}/`}>
-                      Personalizar <span aria-hidden="true">→</span>
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )
-    }
-  </section>
 
   <section class="admin-card">
     <div class="admin-card-heading">

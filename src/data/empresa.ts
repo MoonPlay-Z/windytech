@@ -132,11 +132,11 @@ export const company: CompanyProfile = {
   name: 'Windytech',
   legalName: 'Windytech',
   alternateNames: ['Windy Tech', 'Windytech Studio', 'Windy Tech Studio'],
-  slogan: 'Desarrollo de software, automatización de WhatsApp y marketing digital',
+  slogan: 'SEO, GEO, automatizaciones, webs y software a medida',
   description:
-    'Windytech es un estudio digital fundado en Venezuela que desarrolla software a la medida, automatiza la atención por WhatsApp Business, diseña páginas web y landing pages, y trabaja con SEO, publicidad y equipamiento informático. Los servicios digitales se prestan en remoto para clientes de cualquier país; la instalación de redes, la infraestructura y la entrega física de equipos se coordinan en Venezuela.',
+    'Windytech es un estudio digital fundado en Venezuela que ofrece servicios de SEO y GEO, automatizaciones y WhatsApp Business, creación de páginas y sitios web, landing pages y software a medida. Todos los servicios se prestan de forma remota para clientes de cualquier país.',
   foundingDate: '2026',
-  contentUpdated: '2026-11-09',
+  contentUpdated: '2026-11-19',
 
   address: {
     country: 'VE',
@@ -162,15 +162,16 @@ export const company: CompanyProfile = {
 
   priceRange: '$$',
   priceRangeReason:
-    'Los servicios digitales arrancan en 100 USD y los paquetes completos van de 100 a 1.200 USD, más el coste de los equipos informáticos.',
+    'Los servicios digitales arrancan en 100 USD y los paquetes completos van de 100 a 1.200 USD. El precio final depende del alcance y se entrega por escrito.',
 
   categories: {
     main: 'Agencia de marketing digital',
     secondary: [
-      'Desarrollo de software a medida',
-      'Automatización de WhatsApp Business',
-      'Diseño y desarrollo web',
       'Consultoría de SEO',
+      'Servicios de optimización para motores de IA',
+      'Diseño y desarrollo web',
+      'Desarrollo de software a medida',
+      'Automatización de procesos',
     ],
   },
 

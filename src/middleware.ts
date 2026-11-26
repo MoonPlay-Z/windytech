@@ -3,7 +3,7 @@ import { sameOrigin } from './lib/security';
 
 const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 const ADMIN = /^\/admin(\/|$)/;
-const PRIVATE = /^\/(api|admin)(\/|$)|^\/cotizacion\/[^/]+/;
+const PRIVATE = /^\/(api|admin)(\/|$)/;
 
 /**
  * El sitio es solo en español: las rutas /en/... se redirigen (301) a su
@@ -11,14 +11,23 @@ const PRIVATE = /^\/(api|admin)(\/|$)|^\/cotizacion\/[^/]+/;
  */
 const EN_PREFIXES: [string, string][] = [
   ['/en/services', '/servicios'],
-  ['/en/catalog', '/catalogo'],
   ['/en/projects', '/proyectos'],
   ['/en/blog', '/blog'],
-  ['/en/cart', '/carrito'],
-  ['/en/quote', '/cotizacion'],
+  ['/en/catalog', '/servicios'],
+  ['/en/cart', '/servicios'],
+  ['/en/quote', '/servicios'],
   ['/en/about', '/nosotros'],
   ['/en/legal/privacy', '/legal/privacidad'],
   ['/en/legal/terms', '/legal/terminos'],
+  // También se compartieron rutas con el slug en español bajo el prefijo /en.
+  ['/en/servicios', '/servicios'],
+  ['/en/catalogo', '/servicios'],
+  ['/en/proyectos', '/proyectos'],
+  ['/en/carrito', '/servicios'],
+  ['/en/cotizacion', '/servicios'],
+  ['/en/nosotros', '/nosotros'],
+  ['/en/legal/privacidad', '/legal/privacidad'],
+  ['/en/legal/terminos', '/legal/terminos'],
 ];
 
 function spanishPath(pathname: string): string | null {
@@ -55,7 +64,7 @@ function harden(headers: Headers, pathname: string) {
         "form-action 'self'",
         "script-src 'self' 'unsafe-inline'",
         "style-src 'self' 'unsafe-inline'",
-        "img-src 'self' res.cloudinary.com https://*.ebayimg.com https://*.ebaystatic.com data: blob:",
+        "img-src 'self' res.cloudinary.com data: blob:",
         "font-src 'self' data:",
         "connect-src 'self'",
         'frame-src https://www.linkedin.com',
@@ -71,11 +80,9 @@ function harden(headers: Headers, pathname: string) {
     headers.set('Cache-Control', 'private, no-store');
   } else if (pathname.startsWith('/_astro/') || pathname.startsWith('/assets/')) {
     headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-  } else if (
-    pathname.startsWith('/catalogo') ||
-    pathname.startsWith('/proyectos') ||
-    pathname.startsWith('/blog')
-  ) {
+  } else {
+    // El resto son páginas públicas SSR (inicio, servicios, ciudades...).
+    // Sin esta cabecera Render/Cloudflare no las almacena en caché.
     headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
   }
 }

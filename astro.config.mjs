@@ -15,14 +15,24 @@ export default defineConfig({
   security: {
     checkOrigin: false,
   },
-  // Las URLs públicas de productos importados ya no incluyen el id del item
-  // de eBay. Estas redirecciones conservan los enlaces compartidos antes del
-  // cambio.
+  // El sitio dejó de vender equipos y se enfocó en servicios digitales.
+  // Estas redirecciones conservan el valor SEO de las URLs antiguas.
   redirects: {
-    '/catalogo/dell-latitude-7420-14-fhd-i7-1185g7-16gb-256gb-ssd-new-v1-110591463017-0':
-      '/catalogo/dell-latitude-7420-14-fhd-i7-1185g7-16gb-256gb-ssd-new',
-    '/catalogo/lenovo-thinkpad-t16-gen-5-amd-laptop-21wx002pus-v1-110591578540-0':
-      '/catalogo/lenovo-thinkpad-t16-gen-5-amd-laptop-21wx002pus',
+    // Servicios que cambiaron de nombre o se agruparon.
+    '/servicios/automatizacion-whatsapp/': '/servicios/automatizaciones/',
+    '/servicios/marketing-seo/': '/servicios/seo/',
+    '/servicios/redes-e-infraestructura/': '/servicios/',
+    '/servicios/equipos-informaticos/': '/servicios/',
+    // El catálogo y el área de cliente ya no existen.
+    '/catalogo': '/servicios/',
+    '/catalogo/[...slug]': '/servicios/',
+    '/carrito': '/servicios/',
+    '/cotizacion': '/servicios/',
+    '/cotizacion/[...slug]': '/servicios/',
+    '/seguimiento': '/servicios/',
+    '/seguimiento/[...slug]': '/servicios/',
+    '/cuenta': '/servicios/',
+    '/cuenta/[...slug]': '/servicios/',
     // Corrección del mapa local: "Valle de Aragua" es una región y
     // "Portuguesa" es un estado, no una ciudad de Barinas.
     '/valle-de-aragua/': '/la-victoria/',
@@ -36,7 +46,9 @@ export default defineConfig({
   },
   build: {
     format: 'directory',
-    inlineStylesheets: 'always',
+    // Hojas grandes como archivos con hash (caché de un año); solo se inlinian
+    // las muy pequeñas para no hacer una petición extra por unas pocas reglas.
+    inlineStylesheets: 'auto',
   },
   server: {
     host: true,

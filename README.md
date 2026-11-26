@@ -1,8 +1,12 @@
 # Windytech — sitio web
 
-Sitio en español para Windytech, construido con Astro y CSS propio. Cubre servicios,
-catálogo de equipos, carrito, área de cliente y panel de administración, con datos en
-vivo y navegación con transiciones fluidas.
+Sitio en español para Windytech, construido con Astro y CSS propio. Es un sitio
+**solo de servicios**: SEO, GEO, automatizaciones (WhatsApp Business), creación de
+páginas y sitios web, landing pages y software a medida. Incluye panel de
+administración, datos en vivo y navegación con transiciones fluidas.
+
+No hay catálogo de productos, carrito, tienda, cuentas de cliente ni integración
+con eBay.
 
 ## Requisitos
 
@@ -14,16 +18,17 @@ vivo y navegación con transiciones fluidas.
 ```bash
 npm install
 npm run dev       # servidor local en http://localhost:4321
-npm run build     # compila el servidor SSR en dist/
+npm run build     # compila el servidor SSR en dist/ y genera el sitemap
 npm run preview   # previsualiza el build
 npm run check     # revisión de tipos y plantillas Astro
 npm run css:audit # detecta clases CSS huérfanas y plantillas sin estilo
 npm test          # pruebas unitarias (node:test + tsx)
-npm run sitemap   # genera dist/sitemap.xml sobre un build estático
+npm run sitemap   # genera dist/sitemap.xml sobre un build
 npm run seo:check # valida canonical, títulos, JSON-LD y enlaces
 npm run indexnow  # avisa a Bing/Brave/Yandex de las URLs del sitemap
 npm run db:push   # sincroniza el esquema Drizzle con la base de datos
 npm run db:studio # abre Drizzle Studio
+npm run seed:planes  # crea/actualiza los paquetes de servicios
 ```
 
 `npm run seo:check` necesita HTML estático en `dist/` o el sitio publicado:
@@ -36,13 +41,12 @@ chequeo automático se hace contra el sitio desplegado, no en el CI.
 ```
 src/
   components/     Header, Footer, Icon, ContactForm, HomePage, AboutPage, ServicePage, admin/*
-  data/           site.ts (contenido en español), services.ts, about.ts, legal.ts
+  data/           site.ts (contenido en español), services.ts, about.ts, legal.ts, ciudades.ts
   layouts/        BaseLayout.astro (SEO, iconos, Open Graph, schema)
-  lib/            API, auth, base de datos Drizzle, catálogo, precios, seguridad
-  pages/          marketing (/, /servicios/*, /nosotros/…), /cuenta/*, /admin/*, /api/*
-  scripts/        JS de cliente (panel, cuenta, carrito, datos en vivo, progreso)
-  styles/         estilos base: global.css, catalog.css, detail.css, cart.css,
-                  account.css, admin.css, live.css
+  lib/            API, auth, base de datos Drizzle, seguridad, contenido
+  pages/          marketing (/, /servicios/*, /proyectos/*, /blog/*, /nosotros/…), /admin/*, /api/*
+  scripts/        JS de cliente (panel, formularios, datos en vivo, progreso)
+  styles/         estilos base: global.css, catalog.css, detail.css, admin.css, live.css
   styles/responsive/  ajustes por dispositivo (desktop, tablet, mobile, small)
   lib/icons.ts    registro de iconos del sitio (grupos por familia)
   middleware.ts   cabeceras de seguridad y caché
@@ -56,7 +60,7 @@ public/
   <clave>.txt     verificación de IndexNow
 scripts/
   bootstrap-admin.ts    crea el administrador inicial
-  generate-sitemap.ts   genera dist/sitemap.xml desde la base de datos
+  generate-sitemap.ts   genera dist/sitemap.xml desde servicios, blog y proyectos
   check-seo.mjs         comprobaciones SEO sobre dist o el sitio live
   indexnow.mjs          aviso de cambios a Bing, Brave, Yandex y otros
   audit-css.mjs         auditoría de clases CSS (npm run css:audit)
@@ -71,7 +75,7 @@ Las guías en español están agrupadas en `documentacion/`:
 
 | Archivo | Contenido |
 | --- | --- |
-| `SEO-GEO.md` | Estrategia SEO/GEO y presencia en buscadores |
+| `SEO-GEO.md` | Estrategia SEO/GEO y presencia en buscadores y motores de IA |
 | `MANUAL-SEO.md` | Tareas SEO manuales y optimización on-page |
 | `GUIA-SEARCH-CONSOLE.md` | Search Console, verificaciones y datos estructurados |
 | `PROTOCOLO-REVISION-CSS.md` | Auditoría de clases CSS y checklist de revisión |
@@ -94,21 +98,20 @@ de pantalla están separados por dispositivo** en `src/styles/responsive/`:
 (`@layer base, responsive`): así los ajustes de pantalla **siempre ganan** a los
 estilos base, sin importar cómo se empaqueten los archivos.
 
-Los iconos están centralizados en `src/lib/icons.ts`, agrupados por familia
-(servicios, interfaz, comercio, cuenta y marcas). El test `npm test` comprueba
-que ningún `<Icon name="...">` de las plantillas use un nombre sin registrar.
+Los iconos están centralizados en `src/lib/icons.ts`, agrupados por familia. El test
+`npm test` comprueba que ningún `<Icon name="...">` de las plantillas use un nombre
+sin registrar.
 
 ## Dónde editar
 
 - **Textos, precios, servicios y campañas:** `src/data/site.ts`
-- **Páginas de servicio (ES/EN):** `src/data/services.ts`
+- **Páginas de servicio:** `src/data/services.ts` (6 servicios)
 - **Política de privacidad y términos:** `src/data/legal.ts`
 - **WhatsApp, correo y dominio:** `src/data/site.ts`
 - **Colores, tipografías y estilos:** `src/styles/global.css`
 
-El formulario de contacto no necesita backend: arma un mensaje y abre WhatsApp con los
-datos del visitante. Si más adelante quieres correo automático o CRM, se puede conectar
-Web3Forms, Resend o un endpoint propio.
+El formulario de contacto guarda la solicitud en la tabla `leads` y abre WhatsApp
+con el mensaje ya escrito. Las consultas se atienden en `/admin/leads/`.
 
 ## Rutas
 
@@ -117,17 +120,17 @@ responden con un **301** a su equivalente en español (`src/middleware.ts`).
 
 - `/` — portada
 - `/servicios/` — hub de servicios
-- `/servicios/desarrollo-de-software/`, `/servicios/automatizacion-whatsapp/`,
-  `/servicios/paginas-web/`, `/servicios/marketing-seo/`,
-  `/servicios/redes-e-infraestructura/`, `/servicios/equipos-informaticos/`
+- `/servicios/seo/`, `/servicios/geo/`, `/servicios/automatizaciones/`,
+  `/servicios/paginas-web/`, `/servicios/landing-pages/`,
+  `/servicios/desarrollo-de-software/`
 - `/nosotros/` — acerca de la empresa
-- `/catalogo/` — catálogo de equipos
-- `/proyectos/`, `/blog/`, `/carrito/`
+- `/proyectos/`, `/blog/`
 - `/legal/privacidad/` y `/legal/terminos/`
-- `/cuenta/` — cuenta del cliente (registro, perfil, clave)
-- `/cuenta/seguimientos/` — panel del cliente con el estado de sus servicios,
-  suscripciones, proyectos, cotizaciones y equipos comprados
-- `/admin/seguimientos/` — panel de administración de esos seguimientos
+- `/admin/` — panel de administración (consultas, paquetes, proyectos, blog, redes)
+
+Las antiguas Rutas comerciales (`/catalogo/*`, `/carrito/`, `/cotizacion/*`,
+`/cuenta/*`, `/seguimiento/*`) y los servicios retirados redirigen con 301 a
+`/servicios/` (`astro.config.mjs`).
 
 ## Base de datos
 
@@ -142,6 +145,9 @@ existiera un journal de migraciones. Por eso **no** se debe ejecutar
 `drizzle-kit migrate` sobre la base actual (intentaría recrear tablas existentes).
 Para un entorno nuevo, aplica el esquema con `db:push`; para generar SQL a partir de
 cambios futuros, usa `npm run db:generate` después de crear un baseline.
+
+**Al retirar el comercio, `db:push` eliminará tablas y columnas.** Haz una copia de
+seguridad de la base antes de aplicarlo en producción.
 
 El administrador inicial se crea una sola vez con:
 
@@ -162,8 +168,7 @@ npx tsx scripts/bootstrap-admin.ts
    Search Console y Bing Webmaster Tools.
 
 Las cabeceras de seguridad y caché se aplican desde `src/middleware.ts`, así que no
-dependen del proveedor de hosting. El sitemap estático se genera con `npm run sitemap`
-sobre un build estático o se sirve desde el sitio publicado.
+dependen del proveedor de hosting.
 
 El sitio incluye metadatos estructurados en español, páginas de servicio, una página
 `/nosotros/`, preguntas frecuentes visibles, iconos para resultados de búsqueda, Open Graph
@@ -171,12 +176,13 @@ para vistas previas, directivas para rastreadores y `llms.txt` + `llms-full.txt`
 mejoras ayudan a interpretar el contenido y a construir la entidad de la empresa, pero no
 garantizan posiciones ni un panel de conocimiento automático. La guía completa está en
 [`documentacion/SEO-GEO.md`](documentacion/SEO-GEO.md).
-La portada también incluye enlaces de compartir en WhatsApp, Facebook y LinkedIn, más una
+
+La portada incluye enlaces de compartir en WhatsApp, Facebook y LinkedIn, más una
 acción para copiar el enlace; son enlaces directos y no cargan widgets externos de seguimiento.
 
 ## Imágenes (Cloudinary)
 
-Las fotos de productos, proyectos y publicaciones se guardan en Cloudinary. El panel
+Las fotos de proyectos, publicaciones y tarjetas sociales se guardan en Cloudinary. El panel
 firma la subida en el servidor y el navegador envía el archivo directamente a Cloudinary
 (sin pasar por el servidor), con `f_auto,q_auto` en la entrega.
 
@@ -188,19 +194,12 @@ Variables de entorno:
 | `CLOUDINARY_API_KEY` | `.env` y Render | clave de la API (privada) |
 | `CLOUDINARY_API_SECRET` | `.env` y Render | secret de la API (privado) |
 
-**En Render** (obligatorio para que las imágenes funcionen en producción):
-
-1. Abre el servicio → **Environment**.
-2. Añade `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET` con los valores de Cloudinary
-   (Settings → API Keys). `PUBLIC_CLOUDINARY_CLOUD_NAME` ya viaja en `render.yaml`.
-3. Guarda los cambios: Render vuelve a desplegar y el panel empieza a aceptar fotos.
-
 Mientras falten esas variables, el panel responde
 `Cloudinary no está configurado en este entorno` y el resto del sitio sigue funcionando.
 
-Las carpetas permitidas son `windytech/productos`, `windytech/proyectos`,
-`windytech/publicaciones` y `windytech/media`; el servidor valida la ruta antes de firmar.
-Al borrar un producto o una publicación, sus imágenes se eliminan de Cloudinary.
+Las carpetas permitidas son `windytech/proyectos`, `windytech/publicaciones`,
+`windytech/media` y `windytech/redes`; el servidor valida la ruta antes de firmar.
+Al borrar una publicación o un proyecto, sus imágenes se eliminan de Cloudinary.
 
 ## Pendientes antes de publicar
 
@@ -214,16 +213,4 @@ Al borrar un producto o una publicación, sus imágenes se eliminan de Cloudinar
 - [ ] Crear Google Business Profile y Bing Places, y añadir sus URLs a `site.sameAs`.
 - [ ] Crear/reclamar Instagram, LinkedIn y Facebook, y añadirlos a `site.sameAs`.
 - [ ] Revisar `foundingDate` en `site.ts` si la empresa existe desde antes de 2026.
-- [ ] Reemplazar la página de equipos por el catálogo cuando haya precios, stock y garantía.
-
-## Catálogo de equipos (fase posterior)
-
-Cuando el catálogo esté listo, se puede agregar:
-
-- `src/data/catalog.ts` con SKUs, categorías, condición, precio y stock.
-- `/catalogo/` con filtros.
-- Ficha por producto con botón de WhatsApp y mensaje precargado.
-- Administración por JSON o CMS ligero (Sanity/Decap).
-
-No se recomienda publicar precios o plazos de equipos hasta confirmar proveedor, margen,
-garantía y logística.
+- [ ] Ejecutar `npm run db:push` con copia de seguridad para retirar las tablas de comercio.

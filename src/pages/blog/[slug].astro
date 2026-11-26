@@ -1,12 +1,21 @@
 ---
-import PostPage from '../../components/catalog/PostPage.astro';
-import { getPost } from '../../lib/db/queries';
+import PostPage from '../../components/content/PostPage.astro';
+import { getPost, getPosts, getProjects } from '../../lib/db/queries';
 import { notFoundResponse } from '../../lib/not-found';
 
 export const prerender = false;
 
-const post = await getPost(Astro.params.slug ?? '');
+const slug = Astro.params.slug ?? '';
+const [post, posts, projects] = await Promise.all([
+  getPost(slug),
+  getPosts(),
+  getProjects(),
+]);
 if (!post) return notFoundResponse(Astro);
 ---
 
-<PostPage post={post} />
+<PostPage
+  post={post}
+  relatedPosts={posts.filter((item) => item.slug !== slug).slice(0, 3)}
+  relatedProjects={projects.slice(0, 3)}
+/>

@@ -45,7 +45,7 @@ export const ICON_GROUPS = {
     star: 'lucide:star',
   },
 
-  /** Comercio: catálogo, carrito y fichas. */
+  /** Iconos de interfaz heredados (disponibles para el panel y el sitio). */
   comercio: {
     'shopping-cart': 'lucide:shopping-cart',
     'file-text': 'lucide:file-text',

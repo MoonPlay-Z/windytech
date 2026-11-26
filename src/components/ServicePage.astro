@@ -9,13 +9,21 @@ import { site, whatsappLink } from '../data/site';
 import { servicePath, services, type Service } from '../data/services';
 import { listServicePlans } from '../lib/db/queries';
 import { getSocialShareForPage } from '../lib/social-share';
+import {
+  blogPath,
+  projectsPath,
+  type PostSummary,
+  type ProjectSummary,
+} from '../lib/catalog';
 
 interface Props {
   service: Service;
   path: string;
+  relatedPosts?: PostSummary[];
+  relatedProjects?: ProjectSummary[];
 }
 
-const { service, path } = Astro.props;
+const { service, path, relatedPosts = [], relatedProjects = [] } = Astro.props;
 const s = service.content;
 const homeHref = '/';
 const hubHref = '/servicios/';
@@ -64,13 +72,10 @@ const serviceSchema = {
   serviceType: s.title,
   url: canonical,
   provider: { '@id': `${site.url}/#organization` },
-  areaServed:
-    service.id === 'networks' || service.id === 'equipment'
-      ? [{ '@type': 'Country', name: site.address.countryName }]
-      : [
-          { '@type': 'Country', name: site.address.countryName },
-          { '@type': 'Place', name: 'Worldwide' },
-        ],
+  areaServed: [
+    { '@type': 'Country', name: site.address.countryName },
+    { '@type': 'Place', name: 'Worldwide' },
+  ],
   availableLanguage: ['Spanish', 'English'],
   // Precio de entrada: el buscador lo muestra como "desde $X" en el resumen.
   ...(precioDesde
@@ -351,4 +356,31 @@ const serviceSchema = {
     campaign="service"
     variant="card"
   />
+
+  {(relatedPosts.length > 0 || relatedProjects.length > 0) && (
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>Casos y artículos relacionados</h2>
+          <p>Trabajos reales y guías que pueden servirte para decidir.</p>
+        </div>
+        <div class="service-grid">
+          {relatedProjects.map((item) => (
+            <article class="card">
+              <h3><a href={`${projectsPath()}${item.slug}/`}>{item.title}</a></h3>
+              <p>{item.summary}</p>
+              <a class="text-link" href={`${projectsPath()}${item.slug}/`}>Ver proyecto</a>
+            </article>
+          ))}
+          {relatedPosts.map((item) => (
+            <article class="card">
+              <h3><a href={`${blogPath()}${item.slug}/`}>{item.title}</a></h3>
+              <p>{item.excerpt}</p>
+              <a class="text-link" href={`${blogPath()}${item.slug}/`}>Leer artículo</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>

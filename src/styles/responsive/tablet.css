@@ -4,7 +4,7 @@
 
 /* Navegación colapsable, rejillas de dos columnas y filtros repartidos
    en dos filas. Incluye el tramo vertical (≤ 980 px) donde las fichas de
-   producto, la cotización y el carrito pasan a una sola columna. */
+   el contenido pasa a una sola columna. */
 
 @layer responsive {
   /* --- Cabecera: el nombre del cliente se recorta antes de empujar el

@@ -31,7 +31,7 @@ cambie. Se actualiza solo tras volver a rastrear el sitio (días o semanas).
   `og:image:secure_url`, `og:image:type`, `og:image:width` (1200), `og:image:height` (630),
   `og:image:alt`, `og:locale` y `og:locale:alternate`.
 - Twitter/X con `summary_large_image`.
-- Imagen `og.png` de 1200×630 px y menos de 300 KB.
+- Imagen `og.webp` de 1200×630 px y menos de 300 KB.
 - URLs absolutas con el dominio canónico `https://windytech.studio`.
 
 ### Entidad de empresa ("Acerca de")
@@ -58,7 +58,7 @@ cambie. Se actualiza solo tras volver a rastrear el sitio (días o semanas).
 
 ### Indexación
 
-- `dist/sitemap.xml` se genera con `npm run sitemap` (`scripts/generate-sitemap.mjs`)
+- `dist/sitemap.xml` se genera con `npm run sitemap` (`scripts/generate-sitemap.ts`)
   sobre el sitio publicado: recorre el sitemap y comprueba canonical, títulos,
   páginas `noindex`. Con SSR el sitemap se sirve desde el sitio desplegado.
 - `robots.txt` con el sitemap declarado y permisos para Google, Bing, Brave, DuckDuckGo,

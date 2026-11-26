@@ -2928,7 +2928,7 @@ html[data-astro-transition='back'] {
 }
 
 /* ---------------------------------------------------------------------------
-   Difusión social (compartir productos, servicios, paquetes y artículos)
+   Difusión social (compartir servicios, paquetes y artículos)
    --------------------------------------------------------------------------- */
 
 .share-box {
@@ -3066,7 +3066,7 @@ html[data-astro-transition='back'] {
   justify-content: center;
 }
 
-/* Selector de moneda de exhibición (catálogo y carrito) */
+/* Selector de moneda (estilos heredados, sin uso en el sitio actual) */
 .currency-switch {
   display: inline-flex;
   align-items: center;
@@ -3107,7 +3107,7 @@ html[data-astro-transition='back'] {
   font-weight: 500;
 }
 
-/* Iconos de la cabecera (novedades y carrito) */
+/* Iconos de la cabecera (estilos heredados) */
 .notifications-link,
 .cart-link {
   position: relative;
@@ -3263,7 +3263,7 @@ html[data-astro-transition='back'] {
 }
 
 /* ---------------------------------------------------------------------------
-   Menú de compartir (productos y paquetes)
+   Menú de compartir (servicios y paquetes)
    --------------------------------------------------------------------------- */
 
 .share-menu {

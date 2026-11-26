@@ -59,7 +59,9 @@ export function rawImageUrl(publicId: string | null | undefined): string {
   return `${BASE}/${name}/image/upload/${publicId}`;
 }
 
-export const PRODUCT_WIDTHS = [400, 800, 1200, 1600, 2400] as const;
+// Más escalones pequeños permiten al navegador elegir la variante correcta en
+// móvil y no descargar una imagen de 800 px para un hueco de 400 px.
+export const PRODUCT_WIDTHS = [320, 480, 640, 700, 800, 1200, 1600, 2400] as const;
 
 /** Miniaturas y tarjetas: conservan el encuadre original (sin recortar). */
 export function productSrcSet(publicId: string | null | undefined): string {
@@ -178,68 +180,4 @@ export async function renameAsset(from: string, to: string): Promise<boolean> {
 
 export function cloudinaryConfigured(): boolean {
   return Boolean(cloudName() && serverEnv.cloudinaryKey && serverEnv.cloudinarySecret);
-}
-
-export type RemoteUploadResult = {
-  publicId: string;
-  secureUrl: string;
-  width?: number;
-  height?: number;
-};
-
-/**
- * Importa una imagen desde una URL remota (por ejemplo, eBay) al cloud.
- * Cloudinary descarga el archivo y lo guarda con un public_id propio.
- * Devuelve null si faltan credenciales o si la descarga falla.
- */
-export async function uploadRemoteImage(
-  sourceUrl: string,
-  folder: string,
-): Promise<RemoteUploadResult | null> {
-  const secret = serverEnv.cloudinarySecret;
-  const apiKey = serverEnv.cloudinaryKey;
-  const name = cloudName();
-  if (!secret || !apiKey || !name || !sourceUrl) return null;
-
-  const timestamp = Math.floor(Date.now() / 1000);
-  const signature = createHash('sha1')
-    .update(`folder=${folder}&timestamp=${timestamp}${secret}`)
-    .digest('hex');
-
-  const body = new URLSearchParams({
-    file: sourceUrl,
-    folder,
-    timestamp: String(timestamp),
-    api_key: apiKey,
-    signature,
-  });
-
-  try {
-    const response = await fetch(`${API_BASE}/${name}/image/upload`, { method: 'POST', body });
-    if (!response.ok) {
-      const detail = await response.text();
-      console.error(
-        '[cloudinary] no se pudo importar la imagen:',
-        response.status,
-        detail.slice(0, 300),
-      );
-      return null;
-    }
-    const data = (await response.json()) as {
-      public_id?: string;
-      secure_url?: string;
-      width?: number;
-      height?: number;
-    };
-    if (!data.public_id) return null;
-    return {
-      publicId: data.public_id,
-      secureUrl: data.secure_url ?? '',
-      width: data.width,
-      height: data.height,
-    };
-  } catch (error) {
-    console.error('[cloudinary] error importando una imagen remota:', error);
-    return null;
-  }
 }

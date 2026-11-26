@@ -17,6 +17,8 @@ export const ARTWORK_BY_ICON: Record<string, ArtworkTheme> = {
   chat: 'whatsapp',
   layout: 'web',
   chart: 'marketing',
+  sparkles: 'marketing',
+  zap: 'web',
   network: 'redes',
   monitor: 'equipos',
 };

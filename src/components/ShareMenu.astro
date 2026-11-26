@@ -53,7 +53,9 @@ const id = `share-${Math.random().toString(36).slice(2, 8)}`;
             <a
               href={link.href}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={link.id === 'facebook' || link.id === 'linkedin'
+                ? 'nofollow noopener noreferrer'
+                : 'noopener noreferrer'}
               data-share-channel={link.id}
             >
               <Icon name={link.icon} size={16} />

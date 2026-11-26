@@ -9,7 +9,6 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { content, site, whatsappLink } from '../data/site';
 import { company } from '../data/empresa';
-import { customerSessionFromRequest } from '../lib/customer-auth';
 import { rawImageUrl } from '../lib/cloudinary';
 import { getGlobalSocialShare, type SocialShareConfig } from '../lib/social-share';
 import { truncateText } from '../lib/text';
@@ -45,9 +44,7 @@ interface Props {
   extraSchema?: Record<string, unknown>[];
   /** Etiquetas meta extra para redes (product:price, article:published_time...). */
   extraMeta?: Record<string, string>[];
-  /** Moneda sugerida para visitantes de Venezuela. */
-  currencyDefault?: 'USD' | 'VES';
-  /** Oculta el botón flotante de WhatsApp cuando estorba (carrito/panel). */
+  /** Oculta el botón flotante de WhatsApp en páginas que lo necesiten. */
   hideWhatsappFloat?: boolean;
   /**
    * Tarjeta personalizada para redes sociales. `undefined` usa la global;
@@ -70,7 +67,6 @@ const {
   faq = [],
   extraSchema = [],
   extraMeta = [],
-  currencyDefault = 'USD',
   hideWhatsappFloat = false,
   socialShare,
 } = Astro.props;
@@ -114,8 +110,6 @@ const logoId = `${site.url}/#logo`;
 
 const isHomePage = path === '/' || path === '/en/';
 
-const customer = await customerSessionFromRequest(Astro.request);
-
 const breadcrumbSchema =
   breadcrumb.length > 0
     ? {
@@ -139,7 +133,7 @@ const schemaGraph = {
       name: site.name,
       url: site.url,
       description: site.slogan,
-      inLanguage: ['es', 'en'],
+      inLanguage: 'es',
       publisher: { '@id': organisationId },
     },
     {
@@ -222,13 +216,15 @@ const schemaGraph = {
           closes: '00:00',
         })),
       ],
-      // Categoría principal de Google Business Profile: el buscador la usa
-      // para clasificar la empresa en el panel.
-      ...(company.categories.main ? { additionalType: company.categories.main } : {}),
+      // La categoría principal se publica en Google Business Profile, no aquí:
+      // `additionalType` exige una URL según schema.org y con texto plano
+      // provoca errores de validación en todas las páginas.
       timeZone: company.timeZone,
       knowsAbout: [
         ...new Set([
           ...t.services.cards.map(({ title: serviceTitle }) => serviceTitle),
+          company.categories.main,
+          ...company.categories.secondary,
           'Desarrollo de software a medida',
           'Automatización de WhatsApp Business',
           'SEO local en Venezuela',
@@ -251,7 +247,7 @@ const schemaGraph = {
           email: site.email,
           contactType: 'sales',
           availableLanguage: ['Spanish', 'English'],
-          url: `https://wa.me/${site.whatsappNumber}`,
+          url: `https://api.whatsapp.com/send?phone=${site.whatsappNumber}`,
         },
         {
           '@type': 'ContactPoint',
@@ -259,34 +255,26 @@ const schemaGraph = {
           contactType: 'customer service',
           availableLanguage: ['Spanish', 'English'],
           areaServed: 'Worldwide',
-          url: `https://wa.me/${site.whatsappNumber}`,
+          url: `https://api.whatsapp.com/send?phone=${site.whatsappNumber}`,
         },
       ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: t.services.title,
-        itemListElement: t.services.cards.map((service, index) => {
-          const localOnly = /redes|infraestructura|equipos|network|equipment/i.test(
-            service.title,
-          );
-
-          return {
-            '@type': 'ListItem',
-            position: index + 1,
-            item: {
-              '@type': 'Service',
-              name: service.title,
-              description: service.text,
-              provider: { '@id': organisationId },
-              areaServed: localOnly
-                ? [{ '@type': 'Country', name: site.address.countryName }]
-                : [
-                    { '@type': 'Country', name: site.address.countryName },
-                    { '@type': 'Place', name: 'Worldwide' },
-                  ],
-            },
-          };
-        }),
+        itemListElement: t.services.cards.map((service, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Service',
+            name: service.title,
+            description: service.text,
+            provider: { '@id': organisationId },
+            areaServed: [
+              { '@type': 'Country', name: site.address.countryName },
+              { '@type': 'Place', name: 'Worldwide' },
+            ],
+          },
+        })),
       },
     },
     ...(isHomePage || faq.length > 0
@@ -417,10 +405,10 @@ const schemaGraph = {
     <script type="application/ld+json" set:html={JSON.stringify(schemaGraph).replace(/</g, '\\u003c')} />
     <ClientRouter />
   </head>
-  <body data-currency-default={currencyDefault}>
+  <body>
     <NavigationProgress />
     <a class="skip-link" href="#main">{skipLabel}</a>
-    <Header customer={customer} />
+    <Header />
     <main id="main">
       <slot />
     </main>
@@ -438,7 +426,6 @@ const schemaGraph = {
       </a>
     )}
     <script>
-      import '../scripts/cart';
       import '../scripts/float';
       import '../scripts/attribution';
       import '../scripts/navigation-progress';

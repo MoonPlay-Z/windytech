@@ -61,36 +61,37 @@ Cada proyecto se cotiza con alcance, entregables y fechas por escrito antes de
 empezar. Si quieres ver cómo sería para tu negocio, escríbenos por WhatsApp.`,
   },
   {
-    slug: 'tienda-en-linea-con-catalogo',
-    title: 'Tienda en línea con catálogo real y pago en dólares',
+    slug: 'web-corporativa-con-captacion',
+    title: 'Sitio web corporativo con captación por WhatsApp',
     summary:
-      'Catálogo con existencias actualizadas, carrito ycheckout listo para recibir pedidos por WhatsApp o pago directo.',
+      'Web rápida, clara y optimizada para móvil, con SEO técnico y un botón de WhatsApp que convierte visitas en consultas.',
     year: 2026,
-    services: ['Páginas web', 'SEO local'],
+    services: ['Páginas web', 'SEO'],
     descriptionMd: `## El problema
 
-El negocio tenía los productos en una hoja de cálculo y una red social. Cada
-consulta de precio o disponibilidad era una respuesta manual, y no había forma
-de vender fuera del horario de atención.
+El negocio tenía una página vieja, lenta y sin información clara. Los visitantes
+no encontraban qué ofrecía ni cómo contactarlo, y Google casi no lo mostraba.
 
 ## Qué hicimos
 
-- **Catálogo con filtros** por categoría, marca, condición y precio, para que
-  el visitante llegue a lo que busca sin preguntar.
-- **Ficha de producto** con fotos, especificaciones y disponibilidad.
-- **Carrito y pedido**: el cliente arma el pedido y lo confirma por WhatsApp o
-  lo paga directo.- **Datos estructurados**: cada página lleva su schema para que Google pueda
-  mostrarla con precio y disponibilidad.
+- **Estructura y textos** centrados en lo que el cliente busca y en una sola
+  llamada a la acción.
+- **Diseño a medida** legible en móvil, sin elementos que distraigan.
+- **SEO técnico**: velocidad, metadatos, sitemap, datos estructurados y
+  contenido respondible.
+- **WhatsApp conectado**: cada botón abre un mensaje precargado y la consulta
+  queda registrada.
 
-## De dónde salen los precios
+## Resultado
 
-Los equipos se cotizan en dólares, sin IVA, con el valor de la tasa del día
-visible en el propio catálogo. La disponibilidad se confirma antes de pagar.
+La página carga rápido, explica el servicio en segundos y facilita que el
+visitante escriba. El posicionamiento sostenido se trabaja con un plan de SEO
+y GEO a mediano plazo.
 
 ## Lo que queda claro
 
-El catálogo se entrega con los productos reales cargados y probados. La
-publicación en buscadores es un trabajo aparte, con su propio calendario.`,
+Cada proyecto se cotiza con alcance, entregables y fechas por escrito antes de
+empezar. Si quieres ver cómo sería para tu negocio, escríbenos por WhatsApp.`,
   },
   {
     slug: 'panel-de-control-para-negocio',

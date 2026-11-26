@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { servicePlanSchema, dollarsToCents, fieldErrors } from '../../../lib/validation';
 import {
   deleteServicePlan,
+  invalidateServicePlansCache,
   listServicePlansAdmin,
   saveServicePlan,
   servicePlanSlugInUse,
@@ -66,6 +67,7 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   if (!id) return json({ error: 'No se pudo guardar el paquete.' }, 503);
+  invalidateServicePlansCache();
   await writeAudit(admin.id, data.id ? 'UPDATE' : 'CREATE', 'service_plans', String(id), {
     name: data.translations[0]?.name,
     price: data.price,
@@ -82,6 +84,7 @@ export const DELETE: APIRoute = async ({ request, url }) => {
   if (!Number.isInteger(id) || id <= 0) return json({ error: 'Id inválido.' }, 400);
 
   await deleteServicePlan(id);
+  invalidateServicePlansCache();
   await writeAudit(admin.id, 'DELETE', 'service_plans', String(id), null);
   return json({ ok: true });
 };
